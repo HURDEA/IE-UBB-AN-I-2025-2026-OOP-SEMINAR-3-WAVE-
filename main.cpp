@@ -1,8 +1,10 @@
 /**
  * @file main.cpp
  * @brief Primary application entry point.
- * * Integrates the standard acoustic wave experiments, custom synthesizer
- * sequence generator, and the new Morse code transmitter into a single pipeline.
+ *
+ * Integrates the standard acoustic wave experiments, custom synthesizer
+ * sequence generator, the Morse code transmitter (Seminar 4), and the new
+ * Transmission Logger application (Seminar 5) into a single pipeline.
  */
 
 #include <iostream>
@@ -11,12 +13,13 @@
 #include "Rickroll.h"
 #include "MorseEncoder.h"
 #include "SignalProcessor.h"
+#include "Repository/Repo.h"
+#include "Service/Service.h"
+#include "UI/UI.h"
 
- /**
-  * @brief Executes standard laboratory experiments related to acoustic waves.
-  * * Generates standard waveform experiments, Tremolo, and Robot audio effects,
-  * serializing the sample arrays to localized CSV files.
-  */
+/**
+ * @brief Executes standard laboratory experiments related to acoustic waves.
+ */
 void runStandardExperiments() {
     std::cout << "Generating standard acoustic experiments...\n";
 
@@ -43,20 +46,35 @@ void runStandardExperiments() {
 }
 
 /**
+ * @brief Launches the Seminar 5 Transmission Logger CLI.
+ *
+ * Wires together the Repository, Service, and UI layers and hands
+ * control to the interactive menu loop.
+ */
+void runTransmissionLogger() {
+    std::cout << "\n=== Transmission Logger — Seminar 5 ===\n";
+    Repo    repo;
+    Service service(repo);
+    UI      ui(service);
+    ui.run();
+}
+
+/**
  * @brief Main execution routine.
  * @return Execution status code.
  */
 int main() {
     std::cout << "Starting audio generation protocol...\n\n";
 
-    // 1. Existing Seminar 3 functionality
+    // ── Seminar 3: acoustic wave experiments
     runStandardExperiments();
     std::cout << "\n";
+
+    // ── Seminar 3 (cont.): Rickroll sequence
     generateRickrollSequence();
     std::cout << "\n";
 
-    // 2. Seminar 4: Morse Code Transmitter CLI
-    // Ensure "morse.txt" is in the same directory as your executable
+    // ── Seminar 4: Morse Code Transmitter CLI 
     MorseEncoder::loadAlphabet("morse.txt");
 
     std::cout << "--- Morse Code Transmitter ---\n";
@@ -67,24 +85,17 @@ int main() {
         std::string filename;
 
         std::cout << "Enter message: ";
-        // std::ws safely extracts any leading whitespace or leftover newlines in the buffer
         std::getline(std::cin >> std::ws, message);
 
         std::cout << "Enter filename: ";
         std::getline(std::cin, filename);
 
-        // Encode the string to Morse audio
         AcousticWave finalWave = MorseEncoder::encode(message);
-
-        // Apply echo effect (e.g., 0.4s delay, 50% attenuation)
         SignalProcessor::applyEcho(finalWave, 0.4f, 0.5f);
 
-        // Calculate actual duration based on sample count
         float finalDuration = finalWave.getSampleCount() / 44100.0f;
-
         std::cout << "Encoded '" << message << "' (Length: " << finalDuration << " seconds).\n";
 
-        // Save to file
         WaveOutput::saveSamples(filename, finalWave);
         std::cout << "File saved to " << filename << ".\n\n";
 
@@ -94,8 +105,11 @@ int main() {
 
     } while (choice == 'y' || choice == 'Y');
 
-    std::cout << "Exiting application.\n";
-    std::cout << "All processes completed successfully. Execute Python conversion script to finalize WAV generation.\n";
+   
+    runTransmissionLogger();
+
+    std::cout << "\nAll processes completed successfully.\n";
+    std::cout << "Execute Python conversion script to finalise WAV generation.\n";
 
     return 0;
 }
