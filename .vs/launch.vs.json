@@ -1,0 +1,12 @@
+{
+  "version": "0.2.1",
+  "defaults": {},
+  "configurations": [
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "IE_UBB_AN_I_2025_2026_OOP_SEMINAR_6.exe",
+      "name": "IE_UBB_AN_I_2025_2026_OOP_SEMINAR_6.exe"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+C:/UBB/OOP/TransmissionLogger/out/build/x64-Debug/CMakeFiles/IE_UBB_AN_I_2025_2026_OOP_SEMINAR_6.dir
+C:/UBB/OOP/TransmissionLogger/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/UBB/OOP/TransmissionLogger/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
